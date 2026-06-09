@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}All Movies{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <h1>All Movies</h1>
+        <p>Browse the full catalog and click any movie to see more details.</p>
+    </section>
+
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <a class="movie-card" href="{% url 'movie-detail' movie.id %}">
+                <h2>{{ movie.title }}</h2>
+                <p>{{ movie.genre }} • {{ movie.year }}</p>
+                <p>{{ movie.description }}</p>
+            </a>
+        {% empty %}
+            <p>No movies available yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Welcome to Movie Hub</h1>
+        <p>Explore a curated collection of classic and modern films, then dive into each movie for a quick summary.</p>
+        <div class="hero-actions">
+            <a class="button" href="{% url 'movie-list' %}">Browse all movies</a>
+        </div>
+    </section>
+
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <a class="movie-card" href="{% url 'movie-detail' movie.id %}">
+                <h2>{{ movie.title }}</h2>
+                <p>{{ movie.genre }} • {{ movie.year }}</p>
+                <p>{{ movie.description }}</p>
+            </a>
+        {% empty %}
+            <p>No movies available just yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

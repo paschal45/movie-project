@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+    <article class="movie-detail">
+        <h1>{{ movie.title }}</h1>
+        <p><strong>Genre:</strong> {{ movie.genre }}</p>
+        <p><strong>Year:</strong> {{ movie.year }}</p>
+        <p>{{ movie.description }}</p>
+        <a class="button secondary" href="{% url 'movie-list' %}">← Back to all movies</a>
+    </article>
+{% endblock %}
